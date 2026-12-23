@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konjam Delight - Homemade Chocolates | Sweetness in Every Bite</title>
+<meta name="description" content="Handcrafted homemade chocolates from Konjam Delight, Tamil Nadu. Heart, star, flower and festive chocolates for gifting. Order on WhatsApp.">
+<meta name="theme-color" content="#3b1f13">
+<meta property="og:title" content="Konjam Delight - Sweetness in Every Bite">
+<meta property="og:description" content="Handcrafted homemade chocolates. Order on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/logo.png">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="intro.css">
+<script>
+/* Opening animation guard: decides before the first paint whether the intro plays.
+   DAYS = show the intro again after this many days (0 = every visit).
+   Add ?intro=1 to the address to force it, ?intro=0 to skip it.
+   To remove the intro completely, delete this script, the #intro block and the small script under it, and intro.js. */
+(function(){
+  var DAYS = 7;
+  var d = document.documentElement;
+  try{
+    if(/[?&]intro=0\b/.test(location.search)) return;
+    var force = /[?&]intro=1\b/.test(location.search);
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = 0; try{ seen = +localStorage.getItem('kd_intro_seen') || 0; }catch(e){}
+    var fresh = !seen || DAYS <= 0 || (Date.now() - seen) > DAYS * 864e5;
+    var deepLink = location.hash && location.hash !== '#home';
+    if(reduce || (deepLink && !force) || !(fresh || force)) return;
+    d.classList.add('intro-pending','intro-lock');
+    setTimeout(function(){ d.classList.remove('intro-pending','intro-lock'); }, 15000);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+
+<!-- Opening intro video (see intro.css, intro.js and assets/videos/). Hidden unless the guard in <head> turns it on. -->
+<div id="intro" class="intro" role="region" aria-label="Konjam Delight opening video">
+  <video id="introVideo" class="i-video" muted playsinline autoplay preload="auto" disablepictureinpicture
+         poster="assets/videos/poster.jpg" aria-label="Konjam Delight intro video"></video>
+  <button id="introSound" class="i-sound" type="button" aria-pressed="false" hidden>Sound on</button>
+  <button id="introSkip" class="i-skip" type="button">Skip intro</button>
+  <div class="i-progress" aria-hidden="true"></div>
+</div>
+<script>
+/* Start loading the video straight away, but only for visitors who will actually see it. */
+(function(){
+  var v = document.getElementById('introVideo');
+  if(!v || !document.documentElement.classList.contains('intro-pending')) return;
+  v.muted = true;
+  v.src = 'assets/videos/intro.mp4';
+  var p = v.play(); if(p && p.catch) p.catch(function(){});
+})();
+</script>
+
+<a class="skip" href="#shop">Skip to products</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Konjam Delight home">
+      <img id="brandLogo" src="images/logo-small.png" alt="" width="52" height="52">
+      <span id="brandName">Konjam Delight</span>
+    </a>
+    <input id="search" type="search" placeholder="Search chocolates" aria-label="Search products" autocomplete="off">
+    <button id="cartBtn" class="cartbtn" type="button" aria-label="Open cart, 0 items">Cart <b id="cartCount">0</b></button>
+  </div>
+  <nav class="wrap links" aria-label="Sections">
+    <a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#how">How to order</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Homemade chocolates</p>
+        <h1>Sweetness in <em>every bite</em></h1>
+        <p id="heroDesc" class="lead"></p>
+        <div class="hero-cta">
+          <a class="btn gold" href="#shop">Shop now</a>
+          <a class="btn outline" href="#how">How to order</a>
+        </div>
+      </div>
+      <div id="heroArt" class="hero-art" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="wrap perks" aria-label="Why Konjam Delight">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2.1 0 3.5 1.1 4.3 2.4h3.4C14.5 6.1 15.9 5 18 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg><b>Homemade with love</b><span>Every batch is made by hand.</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.1 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><b>Premium ingredients</b><span>Carefully chosen for rich taste.</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 2a7 7 0 110 14 7 7 0 010-14zm-1 3v5l4 2.4.9-1.5-3.2-1.9V8z"/></svg><b>Freshly prepared</b><span>Made in small batches for your order.</span></div>
+  </section>
+
+  <section id="categories" class="wrap sec">
+    <h2>Shop by category</h2>
+    <div id="catGrid" class="cats"></div>
+  </section>
+
+  <section id="featured" class="wrap sec" hidden>
+    <h2 id="featTitle">Featured treats</h2>
+    <div id="featGrid" class="grid"></div>
+  </section>
+
+  <section id="shop" class="wrap sec">
+    <h2>All products</h2>
+    <div class="tools">
+      <div id="chips" class="chips" role="group" aria-label="Filter by category"></div>
+      <label class="sortl">Sort by
+        <select id="sort">
+          <option value="default">Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="az">Name: A to Z</option>
+        </select>
+      </label>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No products match. Try a different word or choose another category.</p>
+  </section>
+
+  <section id="how" class="wrap sec">
+    <h2>How to order</h2>
+    <ol class="steps">
+      <li><span>1</span><b>Browse products</b><p>Pick your favourite chocolates and choose a size.</p></li>
+      <li><span>2</span><b>Add to cart</b><p>Add items and change quantities any time.</p></li>
+      <li><span>3</span><b>Enter your details</b><p>Share your name, phone number and delivery address.</p></li>
+      <li><span>4</span><b>Order on WhatsApp</b><p>We open WhatsApp with your order ready to send.</p></li>
+    </ol>
+  </section>
+
+  <section id="reviewsSec" class="wrap sec" hidden>
+    <h2>What customers say</h2>
+    <div id="reviews" class="reviews"></div>
+  </section>
+
+  <section id="faq" class="wrap sec">
+    <h2>Frequently asked questions</h2>
+    <div id="faqList"></div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap fgrid">
+    <div>
+      <img id="fLogo" class="flogo" src="images/logo-small.png" alt="Konjam Delight logo" width="110" height="110" loading="lazy">
+      <p id="fDesc"></p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p><a id="fWa" target="_blank" rel="noopener">Order on WhatsApp</a></p>
+      <p><a id="fPhone"></a></p>
+      <p><a id="fMail"></a></p>
+      <p id="fLoc"></p>
+    </div>
+    <div>
+      <h3>Follow us</h3>
+      <p><a id="fIg" target="_blank" rel="noopener">Instagram</a></p>
+      <p id="fFssai" hidden></p>
+    </div>
+  </div>
+  <p class="copy">&copy; <span id="yr"></span> <span id="copyName">Konjam Delight</span>. All rights reserved.</p>
+</footer>
+
+<!-- Cart -->
+<dialog id="cartDlg" class="side" aria-labelledby="cartTitle">
+  <div class="dh"><h3 id="cartTitle">Your cart</h3><button class="x" type="button" data-close aria-label="Close cart">&times;</button></div>
+  <div id="cartBody"></div>
+</dialog>
+
+<!-- Checkout -->
+<dialog id="coDlg" aria-labelledby="coTitle">
+  <div class="dh"><h3 id="coTitle">Checkout</h3><button class="x" type="button" data-close aria-label="Close checkout">&times;</button></div>
+  <div id="coMain">
+    <div id="coSummary" class="sum"></div>
+    <form id="coForm" novalidate>
+      <label>Full name
+        <input name="name" required autocomplete="name" maxlength="80">
+      </label>
+      <label>Mobile number
+        <input name="phone" type="tel" inputmode="tel" required autocomplete="tel" maxlength="16" placeholder="10-digit mobile number">
+      </label>
+      <label>Delivery address
+        <textarea name="address" rows="3" required autocomplete="street-address" maxlength="300"></textarea>
+      </label>
+      <label>PIN code
+        <input name="pin" inputmode="numeric" required autocomplete="postal-code" maxlength="6" placeholder="6 digits">
+      </label>
+      <label>Note (optional)
+        <input name="note" maxlength="200" placeholder="Gift message, preferred date, allergies...">
+      </label>
+      <p id="formErr" class="err" role="alert" hidden></p>
+      <button class="btn wa" type="submit">Send order on WhatsApp</button>
+      <p class="note">WhatsApp opens with your order ready to send. Delivery charges, if any, and payment details are confirmed with you on WhatsApp.</p>
+    </form>
+  </div>
+  <div id="coDone" hidden>
+    <p class="done-title">Almost done!</p>
+    <p>WhatsApp should have opened with your order. <b>Press Send in WhatsApp</b> to place it. We will reply to confirm.</p>
+    <a id="reopenWa" class="btn wa" target="_blank" rel="noopener">Open WhatsApp again</a>
+    <button id="clearCartBtn" class="btn ghost full" type="button">I have sent my order. Clear my cart</button>
+    <button class="link" type="button" data-close>Keep my cart and close</button>
+  </div>
+</dialog>
+
+<!-- Product details -->
+<dialog id="detailDlg" class="wide" aria-label="Product details">
+  <button class="x abs" type="button" data-close aria-label="Close product details">&times;</button>
+  <div id="detailBody"></div>
+</dialog>
+
+<div id="toast" class="toast" popover="manual" role="status" aria-live="polite"></div>
+<noscript><p class="empty">Please turn on JavaScript to browse and order. You can also message us on WhatsApp.</p></noscript>
+
+<script src="config.js"></script>
+<script src="products.js"></script>
+<script src="script.js"></script>
+<script src="intro.js"></script>
+</body>
+</html>

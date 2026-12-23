@@ -1,0 +1,81 @@
+/* =====================================================================
+   Konjam Delight - opening intro video (intro.css)
+   Works with intro.js. The overlay is hidden unless the page guard in
+   index.html adds the class "intro-pending" to <html>.
+   The video file lives in assets/videos/.
+   ===================================================================== */
+
+html.intro-lock{overflow:hidden}
+
+.intro{
+  position:fixed;inset:0;z-index:1000;display:none;overflow:hidden;
+  background:#1a0b04;            /* matches the dark edges of the video */
+  color:var(--cream,#fdeac5);
+  font-family:var(--body,system-ui,sans-serif);
+}
+html.intro-pending .intro{display:block}
+
+/* The video fills the whole screen. "cover" keeps the original 16:9 shape
+   (it crops, never stretches). */
+.i-video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:50% 50%;
+  background:#1a0b04;pointer-events:none;
+}
+/* On tall phone screens "cover" crops some of the left and right of the frame.
+   The logo stays in the middle. For the whole frame instead, add:
+   @media (max-aspect-ratio:3/4){ .i-video{object-fit:contain} } */
+
+/* ---------- Opening: fade into the homepage ---------- */
+.intro.s-out{pointer-events:none;animation:iOut .95s cubic-bezier(.6,0,.9,.4) forwards}
+.intro.s-out.fast{animation-duration:.4s}
+@keyframes iOut{to{opacity:0;transform:scale(1.08)}}
+
+
+/* ---------- Controls ---------- */
+.i-skip,.i-sound{
+  position:absolute;z-index:6;padding:10px 18px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(217,180,106,.65);background:rgba(20,10,5,.55);color:var(--cream,#fdeac5);
+  font:700 .85rem var(--body,system-ui,sans-serif);letter-spacing:.04em;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background .2s,color .2s;
+}
+.i-skip{top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
+.i-sound{top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left))}
+.i-sound[hidden]{display:none}
+.i-skip:hover,.i-sound:hover{background:#d9b46a;color:#2a130b}
+.i-skip:focus-visible,.i-sound:focus-visible{outline:3px solid #f6d58a;outline-offset:3px}
+.i-progress{
+  position:absolute;left:0;bottom:0;width:100%;height:3px;z-index:6;
+  transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#b8893a,#f6d58a);
+}
+.on .i-progress{animation:iProg var(--total,4000ms) linear forwards}
+@keyframes iProg{to{transform:scaleX(1)}}
+
+/* Replay link added to the footer by intro.js */
+.replay{margin-left:12px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.replay:hover{color:#d9b46a}
+
+/* ---------- Hero reveal after the intro ---------- */
+html.hero-reveal .top{animation:heroDown .8s cubic-bezier(.2,.8,.2,1) backwards}
+html.hero-reveal .hero .eyebrow{animation:heroUp .9s cubic-bezier(.2,.8,.2,1) .05s backwards}
+html.hero-reveal .hero h1{animation:heroUp 1s cubic-bezier(.2,.8,.2,1) .15s backwards}
+html.hero-reveal .hero .lead{animation:heroUp 1s cubic-bezier(.2,.8,.2,1) .3s backwards}
+html.hero-reveal .hero .hero-cta{animation:heroUp 1s cubic-bezier(.2,.8,.2,1) .45s backwards}
+html.hero-reveal .hero-art img{animation:heroArt 1.3s cubic-bezier(.16,.84,.24,1) backwards}
+html.hero-reveal .hero-art img:nth-child(1){animation-delay:.25s}
+html.hero-reveal .hero-art img:nth-child(2){animation-delay:.4s}
+html.hero-reveal .hero-art img:nth-child(3){animation-delay:.55s}
+html.hero-reveal .perks div{animation:heroUp .9s cubic-bezier(.2,.8,.2,1) backwards}
+html.hero-reveal .perks div:nth-child(1){animation-delay:.7s}
+html.hero-reveal .perks div:nth-child(2){animation-delay:.82s}
+html.hero-reveal .perks div:nth-child(3){animation-delay:.94s}
+@keyframes heroUp{from{opacity:0;transform:translateY(34px)}}
+@keyframes heroDown{from{transform:translateY(-100%)}}
+@keyframes heroArt{from{opacity:0;transform:translate3d(0,90px,-220px) scale(.7) rotate(0deg)}}
+
+/* ---------- Reduced motion: no intro, no reveal ---------- */
+@media(prefers-reduced-motion:reduce){
+  .intro{display:none!important}
+  html.hero-reveal .top,html.hero-reveal .hero *,html.hero-reveal .perks div{animation:none!important}
+}
